@@ -6,5 +6,18 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("Personal Finance Tracker")
-st.write("Welcome to your personal finance tracker!")
+st.sidebar.title("Navigation")
+
+page = st.sidebar.radio(
+    "Select a page",
+    ["Dashboard", "Transactions", "Budget"]
+)
+
+if page == "Dashboard":
+    st.title("Dashboard")
+
+elif page == "Transactions":
+    st.title("Transactions")
+
+elif page == "Budget":
+    st.title("Budget")
