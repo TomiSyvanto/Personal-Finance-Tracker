@@ -1,5 +1,10 @@
 import streamlit as st
 
+from views.dashboard import show_dashboard
+from views.transactions import show_transactions
+from views.budget import show_budget
+
+
 st.set_page_config(
     page_title="Personal Finance Tracker",
     page_icon="💰",
@@ -14,10 +19,10 @@ page = st.sidebar.radio(
 )
 
 if page == "Dashboard":
-    st.title("Dashboard")
+    show_dashboard()
 
 elif page == "Transactions":
-    st.title("Transactions")
+    show_transactions()
 
 elif page == "Budget":
-    st.title("Budget")
+    show_budget()
