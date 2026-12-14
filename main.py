@@ -2,7 +2,6 @@ import streamlit as st
 
 from views.dashboard import show_dashboard
 from views.transactions import show_transactions
-from views.budget import show_budget
 
 
 st.set_page_config(
@@ -15,7 +14,7 @@ st.sidebar.title("Navigation")
 
 page = st.sidebar.radio(
     "Select a page",
-    ["Dashboard", "Transactions", "Budget"]
+    ["Dashboard", "Transactions"]
 )
 
 if page == "Dashboard":
@@ -23,6 +22,3 @@ if page == "Dashboard":
 
 elif page == "Transactions":
     show_transactions()
-
-elif page == "Budget":
-    show_budget()
