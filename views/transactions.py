@@ -28,4 +28,11 @@ def show_transactions():
         submitted = st.form_submit_button("Add transaction")
 
         if submitted:
-            st.success("Form submitted successfully!")
+            if not category.strip():
+                st.error("Please enter a category.")
+
+            elif amount <= 0:
+                st.error("Amount must be greater than zero.")
+
+            else:
+                st.success("Transaction is valid!")
