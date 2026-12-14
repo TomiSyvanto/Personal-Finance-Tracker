@@ -1,6 +1,7 @@
 import streamlit as st
 from storage import load_transactions
-
+import pandas as pd
+import calendar
 
 def show_dashboard():
     st.title("Dashboard")
@@ -22,4 +23,48 @@ def show_dashboard():
     balance = total_income - total_expenses
 
     st.metric("Total balance", f"€{balance:,.2f}")
+
+    st.subheader("Monthly overview")
+
+    transactions["Date"] = pd.to_datetime(transactions["Date"])
+
+    years = sorted(transactions["Date"].dt.year.unique(), reverse=True)
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        selected_year = st.selectbox("Year", years)
+
+    with col2:
+        selected_month = st.selectbox(
+            "Month",
+            range(1, 13),
+            format_func=lambda month: calendar.month_name[month]
+        )
+
+    monthly_transactions = transactions[
+        (transactions["Date"].dt.year == selected_year) &
+        (transactions["Date"].dt.month == selected_month)
+    ]
+
+    monthly_income = monthly_transactions.loc[
+        monthly_transactions["Type"] == "Income", "Amount"
+    ].sum()
+
+    monthly_expenses = monthly_transactions.loc[
+        monthly_transactions["Type"] == "Expense", "Amount"
+    ].sum()
+
+    monthly_savings = monthly_income - monthly_expenses
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric("Income", f"€{monthly_income:,.2f}")
+
+    with col2:
+        st.metric("Expenses", f"€{monthly_expenses:,.2f}")
+
+    with col3:
+        st.metric("Savings", f"€{monthly_savings:,.2f}")
 
