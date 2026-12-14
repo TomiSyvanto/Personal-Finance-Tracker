@@ -1,5 +1,5 @@
 import streamlit as st
-
+from storage import add_transaction
 
 def show_transactions():
     st.title("Transactions")
@@ -35,4 +35,13 @@ def show_transactions():
                 st.error("Amount must be greater than zero.")
 
             else:
-                st.success("Transaction is valid!")
+                add_transaction(
+                    date,
+                    transaction_type,
+                    category,
+                    amount,
+                    description
+                )
+
+                st.success("Transaction added successfully!")
+
