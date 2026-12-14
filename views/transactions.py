@@ -1,5 +1,5 @@
 import streamlit as st
-from storage import add_transaction, load_transactions
+from storage import add_transaction, load_transactions, delete_transaction
 
 def show_transactions():
     st.title("Transactions")
@@ -57,3 +57,14 @@ def show_transactions():
             hide_index=True,
             width="stretch"
         )
+
+        st.subheader("Delete a transaction")
+
+        selected_id = st.selectbox(
+            "Select transaction ID",
+            transactions["ID"].tolist()
+        )
+
+        if st.button("Delete transaction"):
+            delete_transaction(selected_id)
+            st.rerun()

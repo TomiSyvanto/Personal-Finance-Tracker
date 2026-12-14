@@ -44,3 +44,12 @@ def add_transaction(date, transaction_type, category, amount, description):
 
     save_transactions(transactions)
 
+def delete_transaction(transaction_id):
+    transactions = load_transactions()
+
+    transactions = transactions[
+        transactions["ID"] != transaction_id
+    ]
+
+    save_transactions(transactions)
+
