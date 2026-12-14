@@ -1,5 +1,5 @@
 import streamlit as st
-from storage import add_transaction
+from storage import add_transaction, load_transactions
 
 def show_transactions():
     st.title("Transactions")
@@ -45,3 +45,15 @@ def show_transactions():
 
                 st.success("Transaction added successfully!")
 
+    st.subheader("Transaction history")
+
+    transactions = load_transactions()
+
+    if transactions.empty:
+        st.info("No transactions yet.")
+    else:
+        st.dataframe(
+            transactions,
+            hide_index=True,
+            width="stretch"
+        )
