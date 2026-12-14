@@ -1,8 +1,11 @@
+# This file manages the app dashboard
+
 import streamlit as st
 from storage import load_transactions
 import pandas as pd
 import calendar
 import plotly.express as px
+
 
 def show_dashboard():
     st.title("Dashboard")
