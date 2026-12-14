@@ -2,6 +2,7 @@ import streamlit as st
 from storage import load_transactions
 import pandas as pd
 import calendar
+import plotly.express as px
 
 def show_dashboard():
     st.title("Dashboard")
@@ -67,4 +68,27 @@ def show_dashboard():
 
     with col3:
         st.metric("Savings", f"€{monthly_savings:,.2f}")
+
+    st.subheader("Expenses by category")
+
+    expenses = monthly_transactions[
+        monthly_transactions["Type"] == "Expense"
+    ]
+
+    if expenses.empty:
+        st.info("No expenses for the selected month.")
+
+    else:
+        category_totals = expenses.groupby(
+            "Category"
+        )["Amount"].sum().reset_index()
+
+        fig = px.pie(
+            category_totals,
+            names="Category",
+            values="Amount",
+            hole=0.4
+        )
+
+        st.plotly_chart(fig, width="stretch")
 
